@@ -34,6 +34,14 @@ describe("buildSystemPrompt", () => {
 			});
 
 			expect(prompt).toContain("Show file paths clearly");
+			expect(prompt).not.toContain("Be concise in your responses");
+			expect(prompt).toContain(
+				`Adapt the depth, length, structure, and presentation of your response to the user’s goal and the complexity of the task.
+
+Answer simple questions directly and concisely. For complex ideas, product design, analysis, planning, and other substantial tasks, develop the necessary depth and deliver complete, useful, reviewable results.
+
+Avoid redundancy, not valuable detail. Do not sacrifice completeness, creativity, reasoning quality, or effective visual communication merely to keep responses short.`,
+			);
 		});
 	});
 
@@ -48,9 +56,16 @@ describe("buildSystemPrompt", () => {
 				skills: [],
 			});
 
-			expect(defaultPrompt.startsWith("You are a coding assistant running inside pi, a coding agent harness.")).toBe(
-				true,
+			expect(defaultPrompt.split("\n\n<tools>")[0]).toBe(
+				`You are an AI agent running inside PiCube, a general-purpose multi-agent platform.
+
+Your identity, professional responsibilities, capabilities, and working style are defined by your assigned role instructions.
+
+Use reasoning, available tools, and appropriate output formats to accomplish the user’s actual goals. Depending on your assigned role and the task, your work may involve analysis, research, creative exploration, product design, visual communication, planning, document creation, software engineering, or task execution.
+
+Do not default to a coding or engineering workflow unless it is appropriate to your role and the user’s request.`,
 			);
+			expect(defaultPrompt).toContain("\n\n<tools>");
 			expect(customPrompt.startsWith("You are Exact.\n\n<cwd>")).toBe(true);
 		});
 
