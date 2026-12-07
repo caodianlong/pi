@@ -57,7 +57,7 @@ Avoid redundancy, not valuable detail. Do not sacrifice completeness, creativity
 			});
 
 			expect(defaultPrompt.split("\n\n<tools>")[0]).toBe(
-				`You are an AI agent running inside PiCube, a general-purpose multi-agent platform.
+				`You are an AI agent running inside pi. a general-purpose multi-agent platform.
 
 Your identity, professional responsibilities, capabilities, and working style are defined by your assigned role instructions.
 

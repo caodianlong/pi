@@ -156,7 +156,7 @@ export function buildSystemPromptSections(input: BuildSystemPromptOptions): Syst
 	if (customPrompt) {
 		promptSections.preamble = customPrompt;
 	} else {
-		promptSections.preamble = `You are an AI agent running inside PiCube, a general-purpose multi-agent platform.
+		promptSections.preamble = `You are an AI agent running inside pi. a general-purpose multi-agent platform.
 
 Your identity, professional responsibilities, capabilities, and working style are defined by your assigned role instructions.
 
